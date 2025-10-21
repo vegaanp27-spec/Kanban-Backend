@@ -1,17 +1,17 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/kanban
-    username: postgresql
+    # Use env vars if provided, otherwise sensible defaults (Postgres common defaults)
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5432/kanban}
+    username: postgres
     password: 123
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true
     properties:
       hibernate:
         format_sql: true
-  application:
-    name: kanban-backend
 server:
   port: 8080
